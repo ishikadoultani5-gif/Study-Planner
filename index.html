@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow - Smart Task Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div class="brand-text">
+          <div class="brand-name">TaskFlow</div>
+          <div class="brand-sub">Smart Task Management</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">📊 Dashboard</button>
+        <button class="nav-btn" data-view="today">🌞 Today's Tasks</button>
+        <button class="nav-btn" data-view="all">📝 All Tasks</button>
+        <button class="nav-btn" data-view="completed">✅ Completed</button>
+        <button class="nav-btn" data-view="analytics">📈 Analytics</button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="header">
+        <div>
+          <h1 id="pageTitle">Analytics</h1>
+          <p id="pageSub">Track your productivity and progress</p>
+        </div>
+      </header>
+
+      <!-- Add Task -->
+      <section class="panel">
+        <div class="panel-title">Add Task</div>
+        <div class="form">
+          <input id="taskTitle" placeholder="Task title (e.g., FR - Ind AS 21)" />
+          <select id="taskPriority">
+            <option value="High">High Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+          <input id="taskDue" type="date" />
+          <select id="taskStatus">
+            <option value="Pending" selected>Pending</option>
+            <option value="In Process">In Process</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <button id="addBtn" class="btn-primary">Add</button>
+        </div>
+      </section>
+
+      <!-- Analytics Cards -->
+      <section class="cards" id="cards">
+        <div class="card">
+          <div class="card-top"></div>
+          <div class="card-body">
+            <div class="card-label">COMPLETION RATE</div>
+            <div class="card-big" id="completionRate">0%</div>
+            <div class="card-sub" id="completionText">0 of 0 tasks</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"></div>
+          <div class="card-body">
+            <div class="card-label">ACTIVE TASKS</div>
+            <div class="card-big" id="activeTasks">0</div>
+            <div class="card-sub">Currently in progress</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"></div>
+          <div class="card-body">
+            <div class="card-label">HIGH PRIORITY</div>
+            <div class="card-big" id="highPriority">0</div>
+            <div class="card-sub">Needs attention</div>
+          </div>
+        </div>
+
+        <div class="card card-half">
+          <div class="card-top"></div>
+          <div class="card-body">
+            <div class="card-label">THIS WEEK</div>
+            <div class="card-big" id="thisWeek">0</div>
+            <div class="card-sub">Tasks due</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task List -->
+      <section class="panel">
+        <div class="panel-title" id="listTitle">Tasks</div>
+        <div class="task-list" id="taskList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
